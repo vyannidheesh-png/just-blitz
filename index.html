@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just_Blitz | Premium Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://js.stripe.com/v3/"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f4f6f9;color:#333}
+header{
+background:#000;color:#fff;padding:20px 8%;
+display:flex;justify-content:space-between;align-items:center
+}
+header h1{color:#00ffc3}
+nav button{
+background:#00ffc3;border:none;padding:10px 15px;
+cursor:pointer;font-weight:600;border-radius:5px
+}
+.hero{
+background:linear-gradient(90deg,#000,#111);
+color:#fff;padding:80px 8%;text-align:center
+}
+.hero h2{font-size:48px;margin-bottom:20px}
+.products{padding:60px 8%}
+.product-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px
+}
+.card{
+background:#fff;padding:20px;border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);text-align:center
+}
+.card img{
+width:100%;height:200px;object-fit:cover;border-radius:10px
+}
+.card h3{margin:15px 0 10px}
+.price{color:#00aa88;font-weight:600;margin-bottom:10px}
+.card button{
+background:#000;color:#fff;padding:10px 20px;
+border:none;border-radius:5px;cursor:pointer
+}
+.cart{
+position:fixed;right:-400px;top:0;width:350px;
+height:100%;background:#fff;
+box-shadow:-5px 0 15px rgba(0,0,0,0.2);
+padding:20px;transition:0.4s;overflow-y:auto
+}
+.cart.active{right:0}
+.cart h2{text-align:center;margin-bottom:20px}
+.cart-item{
+display:flex;justify-content:space-between;
+margin-bottom:15px
+}
+.cart-item input{width:40px}
+.total{
+font-weight:700;margin-top:20px;
+text-align:center;font-size:18px
+}
+.checkout{
+margin-top:20px
+}
+.checkout input{
+width:100%;padding:10px;margin-bottom:10px
+}
+.checkout button{
+width:100%;padding:12px;background:#00ffc3;
+border:none;font-weight:600;cursor:pointer
+}
+footer{
+background:#000;color:#fff;text-align:center;
+padding:20px;margin-top:50px
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Just_Blitz</h1>
+<nav>
+<button onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</button>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Power Your Style. Elevate Your Tech.</h2>
+<p>Premium Shoes • Luxury Watches • High-Tech Drones</p>
+</section>
+
+<section class="products">
+<div class="product-grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+<h3>Blitz Runner Shoes</h3>
+<p class="price">$129</p>
+<button onclick="addToCart('Blitz Runner Shoes',129)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49">
+<h3>Blitz Chrono Watch</h3>
+<p class="price">$249</p>
+<button onclick="addToCart('Blitz Chrono Watch',249)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321">
+<h3>Blitz Pro Drone</h3>
+<p class="price">$599</p>
+<button onclick="addToCart('Blitz Pro Drone',599)">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<div class="cart" id="cart">
+<h2>Your Cart</h2>
+<div id="cart-items"></div>
+<div class="total">Total: $<span id="cart-total">0</span></div>
+
+<div class="checkout">
+<h3>Checkout</h3>
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="email" id="email" placeholder="Email Address" required>
+<input type="text" id="address" placeholder="Shipping Address" required>
+<button onclick="checkout()">Complete Order</button>
+</div>
+</div>
+
+<footer>
+<p>© 2026 Just_Blitz. All Rights Reserved.</p>
+</footer>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just_Blitz | Premium Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://js.stripe.com/v3/"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f4f6f9;color:#333}
+header{
+background:#000;color:#fff;padding:20px 8%;
+display:flex;justify-content:space-between;align-items:center
+}
+header h1{color:#00ffc3}
+nav button{
+background:#00ffc3;border:none;padding:10px 15px;
+cursor:pointer;font-weight:600;border-radius:5px
+}
+.hero{
+background:linear-gradient(90deg,#000,#111);
+color:#fff;padding:80px 8%;text-align:center
+}
+.hero h2{font-size:48px;margin-bottom:20px}
+.products{padding:60px 8%}
+.product-grid{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px
+}
+.card{
+background:#fff;padding:20px;border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);text-align:center
+}
+.card img{
+width:100%;height:200px;object-fit:cover;border-radius:10px
+}
+.card h3{margin:15px 0 10px}
+.price{color:#00aa88;font-weight:600;margin-bottom:10px}
+.card button{
+background:#000;color:#fff;padding:10px 20px;
+border:none;border-radius:5px;cursor:pointer
+}
+.cart{
+position:fixed;right:-400px;top:0;width:350px;
+height:100%;background:#fff;
+box-shadow:-5px 0 15px rgba(0,0,0,0.2);
+padding:20px;transition:0.4s;overflow-y:auto
+}
+.cart.active{right:0}
+.cart h2{text-align:center;margin-bottom:20px}
+.cart-item{
+display:flex;justify-content:space-between;
+margin-bottom:15px
+}
+.cart-item input{width:40px}
+.total{
+font-weight:700;margin-top:20px;
+text-align:center;font-size:18px
+}
+.checkout{
+margin-top:20px
+}
+.checkout input{
+width:100%;padding:10px;margin-bottom:10px
+}
+.checkout button{
+width:100%;padding:12px;background:#00ffc3;
+border:none;font-weight:600;cursor:pointer
+}
+footer{
+background:#000;color:#fff;text-align:center;
+padding:20px;margin-top:50px
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Just_Blitz</h1>
+<nav>
+<button onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</button>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Power Your Style. Elevate Your Tech.</h2>
+<p>Premium Shoes • Luxury Watches • High-Tech Drones</p>
+</section>
+
+<section class="products">
+<div class="product-grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+<h3>Blitz Runner Shoes</h3>
+<p class="price">$129</p>
+<button onclick="addToCart('Blitz Runner Shoes',129)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49">
+<h3>Blitz Chrono Watch</h3>
+<p class="price">$249</p>
+<button onclick="addToCart('Blitz Chrono Watch',249)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321">
+<h3>Blitz Pro Drone</h3>
+<p class="price">$599</p>
+<button onclick="addToCart('Blitz Pro Drone',599)">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<div class="cart" id="cart">
+<h2>Your Cart</h2>
+<div id="cart-items"></div>
+<div class="total">Total: $<span id="cart-total">0</span></div>
+
+<div class="checkout">
+<h3>Checkout</h3>
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="email" id="email" placeholder="Email Address" required>
+<input type="text" id="address" placeholder="Shipping Address" required>
+<button onclick="checkout()">Complete Order</button>
+</div>
+</div>
+
+<footer>
+<p>© 2026 Just_Blitz. All Rights Reserved.</p>
+</footer>
+
+<script>
+let cart=[]
+
+function toggleCart(){
+document.getElementById("cart").classList.toggle("active")
+}
+
+function addToCart(name,price){
+let item=cart.find(p=>p.name===name)
+if(item){item.qty++}
+else{cart.push({name,price,qty:1})}
+updateCart()
+}
+
+function updateCart(){
+let cartItems=document.getElementById("cart-items")
+cartItems.innerHTML=""
+let total=0
+cart.forEach((item,index)=>{
+total+=item.price*item.qty
+cartItems.innerHTML+=`
+<div class="cart-item">
+<div>
+${item.name}<br>
+$${item.price} x 
+<input type="number" value="${item.qty}" min="1"
+onchange="changeQty(${index},this.value)">
+</div>
+<button onclick="removeItem(${index})">❌</button>
+</div>`
+})
+document.getElementById("cart-total").innerText=total
+document.getElementById("cart-count").innerText=cart.length
+}
+
+function changeQty(index,qty){
+cart[index].qty=parseInt(qty)
+updateCart()
+}
+
+function removeItem(index){
+cart.splice(index,1)
+updateCart()
+}
+
+function checkout(){
+if(cart.length===0){
+alert("Cart is empty!")
+return
+}
+let name=document.getElementById("name").value
+let email=document.getElementById("email").value
+let address=document.getElementById("address").value
+
+if(!name||!email||!address){
+alert("Please fill all checkout fields.")
+return
+}
+
+alert("Order placed successfully! Thank you for shopping with Just_Blitz 🚀")
+cart=[]
+updateCart()
+document.getElementById("cart").classList.remove("active")
+}
+</script>
+
+</body>
+</html>
